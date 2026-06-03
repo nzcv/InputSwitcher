@@ -69,10 +69,10 @@ let configFilePath = "\(NSHomeDirectory())/.quiet_input_method/.quiet.json"
 
 var DEFAULT_CONFIG = """
 {
-  "default": "abc",
+  "default": ".ABC",
   "appConfig": {
-    "Shuangpin": ["Telegram", "WeChat"],
-    "abc": ["Code"]
+    ".ITABC": ["Feishu", "WeChat"],
+    ".ABC": ["Code"]
   }
 }
 """
@@ -81,8 +81,8 @@ func jsonToDict(jsonData: Data) -> [String: Any] {
   return (try? JSONSerialization.jsonObject(with: jsonData, options: .mutableContainers)) as? [String: Any] ?? [:]
 }
 
-var configData: Data? = fileManager.contents(atPath: configFilePath)
-let config = jsonToDict(jsonData: configData ?? DEFAULT_CONFIG.data(using: .utf8)!)
+// var configData: Data? = fileManager.contents(atPath: configFilePath)
+let config = jsonToDict(jsonData: DEFAULT_CONFIG.data(using: .utf8)!)
 
 // 通过 App 名获取输入法配置
 func getInputMethodByConfig(appName: String) -> String {
